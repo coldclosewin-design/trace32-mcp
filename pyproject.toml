@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trace32-mcp"
+version = "0.1.0"
+description = "MCP server wrapping the Lauterbach TRACE32 remote API (RCL) for debugging, resource inspection, and PRACTICE script / flash automation."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "june00075", email = "june00075@gmail.com" }]
+dependencies = [
+    "mcp>=1.2.0",
+    "lauterbach-trace32-rcl>=1.1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+trace32-mcp = "trace32_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trace32_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

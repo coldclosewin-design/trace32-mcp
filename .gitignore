@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Local environment / secrets
+.env
+
+# Claude Code local settings
+.claude/
+
+# Editor / OS
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
